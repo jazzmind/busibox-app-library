@@ -1,0 +1,33 @@
+name: Validate Library PR
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/**/manifest.json"
+      - "schema/manifest.schema.json"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install AJV CLI
+        run: npm install -g ajv-cli
+
+      - name: Validate manifests
+        run: |
+          set -euo pipefail
+          manifests=$(ls apps/*/manifest.json)
+          for manifest in $manifests; do
+            echo "Validating $manifest"
+            ajv validate -s schema/manifest.schema.json -d "$manifest"
+          done
+

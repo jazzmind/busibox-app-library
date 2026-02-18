@@ -1,0 +1,13 @@
+{
+  "name": "Example App",
+  "description": "Example entry for Busibox app library manifests.",
+  "repo": "jazzmind/example-app",
+  "author": "Busibox Team",
+  "version": "0.1.0",
+  "tags": ["example", "starter"],
+  "appMode": "frontend",
+  "defaultPath": "/example",
+  "defaultPort": 3101,
+  "icon": "Boxes"
+}
+

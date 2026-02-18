@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://busibox.io/schemas/app-library-manifest.json",
+  "title": "Busibox App Library Manifest",
+  "type": "object",
+  "required": ["name", "description", "repo", "version", "tags", "appMode"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+$"
+    },
+    "author": { "type": "string" },
+    "version": { "type": "string", "minLength": 1 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "appMode": {
+      "type": "string",
+      "enum": ["frontend", "prisma"]
+    },
+    "defaultPath": { "type": "string" },
+    "defaultPort": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "icon": { "type": "string" }
+  },
+  "additionalProperties": true
+}
+
